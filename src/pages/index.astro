@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Logo from '../components/Logo.astro';
+import Builder from '../components/Builder.astro';
+import { company, nav, steps, prices, reviews, faq, topics } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<Base>
+  <p class="draft">
+    <span>Черновик сайта для компании «Вечный огонь». Подготовила студия <a href="https://orbient.pro" target="_blank" rel="noopener">Orbient</a>, заявки отсюда пока не отправляются.</span>
+  </p>
+
+  <header class="top" data-top>
+    <a class="logo" href={base} aria-label="Вечный огонь, на главную"><Logo /></a>
+    <a class="top-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span></button>
+  </header>
+
+  <div class="bar" data-bar inert>
+    <a class="logo" href={base} aria-label="Вечный огонь, на главную"><Logo /></a>
+    <nav class="bar-nav" aria-label="Разделы, закреплённое меню">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <a class="top-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+  </div>
+
+  <dialog class="menu" id="menu" aria-label="Меню" data-menu>
+    <button class="menu-close" type="button" aria-label="Закрыть меню" data-menu-close><span></span><span></span></button>
+    <nav aria-label="Разделы">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <a class="menu-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+    <p class="menu-note">{company.city}, {company.address}<br />{company.hours}</p>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" data-hero style={`--smoke-a:url(${base}smoke-a.webp);--smoke-b:url(${base}smoke-b.webp)`}>
+      <div class="hero-img" data-hero-img>
+        <Pic name="hero" alt="Стела из чёрного гранита с колотыми краями на постаменте, вокруг дым" sizes="(max-width: 760px) 180vw, 80vw" widths={[828, 1280, 1920, 2752]} quality={78} eager />
+      </div>
+      <div class="smoke smoke-back" aria-hidden="true"><i class="fog fog-a"></i><i class="fog fog-b"></i></div>
+      <div class="smoke smoke-front" aria-hidden="true"><i class="fog fog-c"></i></div>
+      <div class="hero-in">
+        <h1 class="hero-h1">
+          <span class="hero-title metal" data-hero-title>Вечный огонь</span>
+          <span class="hero-sub" data-hero-fade>Памятники и благоустройство в Архангельске</span>
+        </h1>
+        <div class="hero-side" data-hero-fade>
+          <p class="hero-side-name">Своё производство</p>
+          <p>Делаем памятники, ограды, цветники и плиты сами и обустраиваем места захоронений под ключ. Поэтому цены доступные: памятник из фибробетона от 11 000 ₽.</p>
+        </div>
+        <div class="hero-cta" data-hero-fade>
+          <a class="btn" href="#request"><span class="btn-txt">Рассчитать стоимость</span><span class="btn-ico" set:html={arrow} /></a>
+          <a class="hero-tel" href={`tel:${company.tel}`}>{company.phone}</a>
+        </div>
+        <nav class="hero-nav" aria-label="Разделы" data-hero-fade>
+          <a href={base} aria-current="page">Главная</a>
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="about-text">
+        <h2 class="h2" id="about-h" data-title>О нас</h2>
+        <p data-rise>«Вечный огонь» — производство в Архангельске. Делаем памятники из гранита и фибробетона, кованые и сварные ограды, цветники, вазоны, плиты мощения, столы и скамейки. Ставим всё сами и обустраиваем места захоронений под ключ.</p>
+        <p data-rise>Работы ведёт Николай Буслаев: составляет договор с понятной калькуляцией и всегда на связи. Заказать можно из другого города: обсудим всё по телефону и пришлём фото готовой работы.</p>
+        <dl class="facts" data-rise>
+          <div><dt>Оценка в 2ГИС</dt><dd><span data-count>5,0</span> из 5</dd></div>
+          <div><dt>Площадки</dt><dd>4 в городе</dd></div>
+          <div><dt>Памятник</dt><dd>от 11 000 ₽</dd></div>
+        </dl>
+        <a class="btn btn-ghost" href="#work" data-rise><span class="btn-txt">Как мы работаем</span><span class="btn-ico" set:html={arrow} /></a>
+      </div>
+      <div class="collage">
+        <figure class="c-a" data-reveal><Pic name="double" alt="Семейный участок: два памятника, цветники, плитка, скамейка и ограда" sizes="(max-width: 900px) 60vw, 22vw" widths={[400, 640, 900]} /></figure>
+        <figure class="c-b" data-reveal><Pic name="yard" alt="Площадка «Вечный огонь» с образцами памятников" sizes="(max-width: 900px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+        <figure class="c-c" data-reveal><Pic name="tile" alt="Памятник с цветником на участке, выложенном плиткой" sizes="(max-width: 900px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <h2 class="h2 center" id="work-h" data-title>Как мы работаем</h2>
+      <ol class="mosaic" data-mosaic>
+        {steps.map((s, i) => (
+          <li class={`tile t${i}`} data-tile>
+            <figure>
+              <div class="tile-img"><Pic name={s.img} alt={s.alt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 40vw" widths={[480, 720, 1080, 1400]} /></div>
+              <figcaption><h3>{s.title}</h3><p>{s.text}</p></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="statement" aria-labelledby="st-h">
+      <h2 class="st-title" id="st-h">
+        <span class="st-l metal" data-st="-1">Сами делаем</span>
+        <span class="st-r metal" data-st="1">сами ставим</span>
+      </h2>
+      <figure class="st-img" data-st-img><Pic name="stele" alt="Памятник из чёрного камня с цветником на участке под мраморную плитку" sizes="(max-width: 760px) 70vw, 26vw" widths={[400, 640, 960]} /></figure>
+      <blockquote class="st-quote" data-rise>
+        <p>«Качественно, красиво и функционально. Цены демократичные, так как своё производство».</p>
+        <footer>Татьяна У., отзыв в 2ГИС</footer>
+      </blockquote>
+    </section>
+
+    <section class="prices" id="prices" aria-labelledby="prices-h">
+      <div class="sec-head">
+        <h2 class="h2" id="prices-h" data-title>Цены</h2>
+        <p data-rise>Цены из нашего прайса в 2ГИС. Гранитные памятники, ограды, столы, скамейки и работы на участке считаем по размеру — бесплатно.</p>
+      </div>
+      <div class="prices-body">
+        <div class="prices-stone" aria-hidden="true">
+          <figure data-prices-img><Pic name="black" alt="" sizes="(max-width: 760px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+        </div>
+        <ul class="rows">
+          {prices.map((p) => (
+            <li class="row" data-row>
+              <span class="row-price">{p.price}</span>
+              <span class="row-name">{p.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="sec-foot"><a class="btn" href="#request" data-topic="Памятник"><span class="btn-txt">Узнать точную цену</span><span class="btn-ico" set:html={arrow} /></a></div>
+    </section>
+
+    <Builder />
+
+    <section class="reviews" id="reviews" aria-labelledby="rev-h">
+      <div class="sec-head">
+        <h2 class="h2" id="rev-h" data-title>Отзывы</h2>
+        <p data-rise>У «Вечного огня» 5,0 в 2ГИС по 13 оценкам. Вот шесть отзывов, имена сокращены.</p>
+      </div>
+      <ul class="rev-list">
+        {reviews.map((r) => (
+          <li class="rev" data-row>
+            <p class="rev-who"><span>{r.name}</span><span>{r.date}</span></p>
+            <blockquote><p>{r.text}</p></blockquote>
+          </li>
+        ))}
+      </ul>
+      <div class="sec-foot"><a class="link" href={company.gisReviews} target="_blank" rel="noopener">Все отзывы в 2ГИС</a></div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <div class="sec-head"><h2 class="h2" id="faq-h" data-title>Вопросы</h2></div>
+      <div class="faq-list">
+        {faq.map((f, i) => (
+          <details class="qa" data-row open={i === 0}>
+            <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="request" id="request" aria-labelledby="req-h">
+      <div class="req-img" aria-hidden="true"><Pic name="bench" alt="" sizes="(max-width: 900px) 100vw, 55vw" widths={[640, 960, 1400]} /></div>
+      <div class="req-in">
+        <div class="sec-head">
+          <h2 class="h2" id="req-h" data-title>Рассчитаем стоимость</h2>
+          <p data-rise>Оставьте телефон: перезвоним, ответим на вопросы и посчитаем памятник и благоустройство. Фото участка можно прислать в WhatsApp, Telegram или Max.</p>
+        </div>
+        <div class="req-grid">
+        <form class="req-form" data-form novalidate>
+          <fieldset class="opts opts-topic"><legend>Что нужно</legend>
+            {topics.map((t) => <label><input type="checkbox" name="topic" value={t} /><span>{t}</span></label>)}
+          </fieldset>
+          <label class="line"><span>Имя</span><input name="name" autocomplete="given-name" required maxlength="40" /></label>
+          <label class="line"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7" maxlength="20" /></label>
+          <div class="req-thumb" data-form-thumb hidden><div data-thumb-svg></div><p data-thumb-text></p></div>
+          <label class="line"><span>Комментарий</span><textarea name="comment" rows="3" maxlength="800" data-comment></textarea></label>
+          <label class="agree"><input type="checkbox" name="agree" required /><span>Даю <a href={`${base}consent/`}>согласие на обработку персональных данных</a></span></label>
+          <button class="btn" type="submit"><span class="btn-txt">Отправить заявку</span><span class="btn-ico" set:html={arrow} /></button>
+          <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
+        </form>
+        <dl class="contacts">
+          <div><dt>Телефоны</dt><dd><a href={`tel:${company.tel}`}>{company.phone}</a><br /><a href={`tel:${company.tel2}`}>{company.phone2}</a></dd></div>
+          <div><dt>Мессенджеры</dt><dd><a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp</a> · <a href={company.telegram} target="_blank" rel="noopener">Telegram</a> · <a href={company.max} target="_blank" rel="noopener">Max</a> · <a href={company.vk} target="_blank" rel="noopener">ВКонтакте</a></dd></div>
+          <div><dt>Площадки в Архангельске</dt><dd>{company.branches.map((b, i) => <>{i > 0 && <br />}{b}</>)}</dd></div>
+          <div><dt>Часы</dt><dd>{company.hours}.<br />{company.hoursNote}</dd></div>
+          <div><dt>Почта и 2ГИС</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a><br /><a href={company.gis} target="_blank" rel="noopener">Карточка и отзывы</a></dd></div>
+        </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-cols">
+      <div><h3>Компания</h3><a href="#about">О нас</a><a href="#work">Как работаем</a><a href="#reviews">Отзывы</a></div>
+      <div><h3>Заказ</h3><a href="#prices">Цены</a><a href="#constructor">Конструктор</a><a href="#faq">Вопросы</a></div>
+      <div><h3>Связь</h3><a href={`tel:${company.tel}`}>{company.phone}</a><a href={`tel:${company.tel2}`}>{company.phone2}</a><span>{company.hours}</span></div>
+      <div><h3>Документы</h3><a href={`${base}privacy/`}>Политика данных</a><a href={`${base}consent/`}>Согласие</a></div>
+    </div>
+    <p class="foot-mark metal" data-wordmark aria-hidden="true">Вечный огонь</p>
+    <p class="foot-note">© 2026 Вечный огонь, Архангельск. ИП Буслаев Николай Александрович. Черновик сайта от студии <a href="https://orbient.pro" target="_blank" rel="noopener">Orbient</a>. Фото работ и цены — из карточки компании в 2ГИС, иллюстрация на первом экране создана нейросетью.</p>
+  </footer>
+
+  <div class="dock" data-dock>
+    <a class="dock-call" href={`tel:${company.tel}`}>Позвонить</a>
+    <a class="dock-req" href="#request">Заявка</a>
+  </div>
+</Base>

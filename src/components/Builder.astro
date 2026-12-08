@@ -1,0 +1,121 @@
+---
+// Конструктор участка: слева камень на участке и состав работ, справа выбор. Рисунок — src/lib/monument.ts, логика — scripts/builder.ts.
+import { defaults, shapes, stones, shapePath, sceneSvg, photoSvg, textSvg, summary, estimate } from '../lib/monument';
+const base = import.meta.env.BASE_URL;
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const radio = (name: string, value: string) => ({ type: 'radio', name, value, checked: (defaults as any)[name] === value });
+const est = estimate(defaults);
+---
+<section class="build" id="constructor" aria-labelledby="build-h" data-build-root data-base={base}>
+  <div class="sec-head">
+    <h2 class="h2" id="build-h" data-title>Конструктор участка</h2>
+    <p data-rise>Соберите, как будет выглядеть место: памятник, портрет и надпись, плитка, цветник, ваза, ограда. Всё меняется на экране сразу, а рядом виден список работ. Готовый проект отправьте нам одной кнопкой: посчитаем стоимость бесплатно.</p>
+  </div>
+
+  <div class="build-grid">
+    <div class="build-stage">
+      <figure class="build-fig">
+        <svg class="build-svg" viewBox="0 50 400 470" role="img" aria-labelledby="build-sum">
+          <g data-build-scene set:html={sceneSvg(defaults, base)} />
+          <g data-build-photo set:html={photoSvg(defaults)} />
+          <g data-build-text set:html={textSvg(defaults)} />
+        </svg>
+        <figcaption class="build-sum" id="build-sum" data-build-sum aria-live="polite">{summary(defaults)}</figcaption>
+      </figure>
+      <p class="build-total"><span>Расчёт</span><b>бесплатно</b></p>
+    </div>
+
+    <form class="build-form" data-build>
+      <fieldset class="opts"><legend>Памятник</legend>
+        <label><input {...radio('kind', 'single')} /><span>Одиночный</span></label>
+        <label><input {...radio('kind', 'family')} /><span>Семейный, на двоих</span></label>
+      </fieldset>
+      <fieldset class="opts opts-shape"><legend>Форма стелы</legend>
+        {shapes.map((s) => (
+          <label><input {...radio('shape', s.id)} /><span><svg viewBox="0 0 28 40" aria-hidden="true"><path d={shapePath(s.id, 4, 24, 5, 38)} /></svg>{s.name}</span></label>
+        ))}
+      </fieldset>
+      <div class="opts-pair">
+        <fieldset class="opts"><legend>Гранит</legend>
+          {stones.map((s) => (
+            <label><input {...radio('stone', s.id)} /><span><i class="swatch" style={`background-image:url(${base}tex/${s.id}.jpg)`} />{s.name}</span></label>
+          ))}
+        </fieldset>
+        <fieldset class="opts"><legend>Высота стелы</legend>
+          {['80', '100', '120'].map((h) => <label><input {...radio('height', h)} /><span>{h} см</span></label>)}
+        </fieldset>
+      </div>
+
+      <fieldset class="opts"><legend>Портрет</legend>
+        <label><input {...radio('photo', 'bw')} /><span>Чёрно-белый</span></label>
+        <label><input {...radio('photo', 'color')} /><span>Цветной</span></label>
+        <label><input {...radio('photo', 'none')} /><span>Без портрета</span></label>
+      </fieldset>
+      <div class="build-upload">
+        <label class="upl"><input type="file" accept="image/*" data-build-file="0" class="sr" /><span data-upl-label>Загрузить фото</span></label>
+        <label class="upl" data-family hidden><input type="file" accept="image/*" data-build-file="1" class="sr" /><span>Фото второго человека</span></label>
+        <p>Фото остаётся на вашем телефоне или компьютере, на сайт оно не загружается. Для настоящего макета мастер попросит снимок в мессенджере.</p>
+      </div>
+
+      <fieldset class="build-fields"><legend>Надпись</legend>
+        <label class="line"><span data-fio-label>Фамилия, имя, отчество</span><input name="fio" maxlength="60" autocomplete="off" placeholder="Соколова Анна Петровна" /></label>
+        <div class="line-pair">
+          <label class="line"><span>Год или дата рождения</span><input name="from" inputmode="numeric" maxlength="10" placeholder="1941" /></label>
+          <label class="line"><span>Год или дата смерти</span><input name="to" inputmode="numeric" maxlength="10" placeholder="2025" /></label>
+        </div>
+        <div class="build-second" data-family hidden>
+          <label class="line"><span>Второй человек: фамилия, имя, отчество</span><input name="fio2" maxlength="60" autocomplete="off" placeholder="Соколов Иван Сергеевич" /></label>
+          <div class="line-pair">
+            <label class="line"><span>Год или дата рождения</span><input name="from2" inputmode="numeric" maxlength="10" placeholder="1938" /></label>
+            <label class="line"><span>Год или дата смерти</span><input name="to2" inputmode="numeric" maxlength="10" placeholder="2024" /></label>
+          </div>
+        </div>
+        <label class="line"><span>Слова на камне</span><input name="epi" maxlength="48" autocomplete="off" placeholder="Помним, любим, скорбим" /></label>
+      </fieldset>
+
+      <div class="opts-pair">
+        <fieldset class="opts"><legend>Шрифт</legend>
+          <label><input {...radio('font', 'sans')} /><span>Строгий</span></label>
+          <label><input {...radio('font', 'serif')} /><span>С засечками</span></label>
+        </fieldset>
+        <fieldset class="opts"><legend>Цвет букв</legend>
+          <label><input {...radio('color', 'silver')} /><span><i class="dot" style="background:#dedbd4" />Серебро</span></label>
+          <label><input {...radio('color', 'gold')} /><span><i class="dot" style="background:#d2b06a" />Золото</span></label>
+        </fieldset>
+      </div>
+      <fieldset class="opts"><legend>Символ над портретом</legend>
+        <label><input {...radio('symbol', 'none')} /><span>Без символа</span></label>
+        <label><input {...radio('symbol', 'cross')} /><span>Крест</span></label>
+        <label><input {...radio('symbol', 'branch')} /><span>Ветвь</span></label>
+        <label><input {...radio('symbol', 'candle')} /><span>Свеча</span></label>
+      </fieldset>
+      <fieldset class="opts"><legend>Благоустройство</legend>
+        <label><input type="checkbox" name="tile" checked={defaults.tile} /><span>Плитка на участке</span></label>
+        <label><input type="checkbox" name="bed" checked={defaults.bed} /><span>Цветник с крошкой</span></label>
+        <label><input type="checkbox" name="vase" checked={defaults.vase} /><span>Ваза</span></label>
+        <label><input type="checkbox" name="lamp" checked={defaults.lamp} /><span>Лампада</span></label>
+        <label><input type="checkbox" name="fence" checked={defaults.fence} /><span>Ограда</span></label>
+      </fieldset>
+      <fieldset class="opts"><legend>Работы</legend>
+        <label><input type="checkbox" name="install" checked={defaults.install} /><span>Установить на кладбище</span></label>
+      </fieldset>
+
+      <div class="build-est">
+        <p class="build-est-head">Что войдёт в расчёт</p>
+        <ul data-build-items>
+          {est.items.map((n) => <li><span>{n}</span></li>)}
+        </ul>
+        <p class="build-est-total"><span>Расчёт</span><b>бесплатно</b></p>
+        <p class="build-est-note">Из прайса: памятник из фибробетона — от 11 000 ₽, цветник — от 5 500 ₽, вазон — от 3 800 ₽, плита мощения — от 7 500 ₽. Гранит, ограду и работы посчитаем по размеру участка.</p>
+      </div>
+
+      <div class="build-send">
+        <a class="btn" href="#request" data-build-send><span class="btn-txt">Отправить проект</span><span class="btn-ico" set:html={arrow} /></a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../scripts/builder';
+</script>

@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+import { img } from '../lib/img';
+interface Props { name: string; alt: string; sizes: string; widths?: number[]; eager?: boolean; class?: string; quality?: number }
+const { name, alt, sizes, widths = [320, 480, 640, 960, 1280], eager = false, quality = 76, class: cls } = Astro.props;
+const src = img(name);
+const w = [...new Set(widths.filter((x) => x < src.width).concat(Math.min(src.width, Math.max(...widths))))];
+---
+<Picture src={src} alt={alt} widths={w} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="jpg" quality={quality}
+  loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : 'auto'} class={cls} />
