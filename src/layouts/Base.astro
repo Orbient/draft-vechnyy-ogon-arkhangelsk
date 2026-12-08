@@ -58,7 +58,6 @@ const face = (fam: string, file: string, range: string) =>
     <slot />
     <script>
       import '../scripts/ui.ts';
-      import '../scripts/flame.ts';
       const go = () => import('../scripts/motion.ts').catch(() => document.documentElement.classList.remove('anim'));
       if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
     </script>

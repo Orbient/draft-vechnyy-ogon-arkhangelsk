@@ -57,7 +57,12 @@ section { position: relative; }
 .top { position: absolute; z-index: 20; left: 0; right: 0; top: 2.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem var(--pad); }
 .wordmark-sm { font-family: var(--display); font-size: 0.82rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 .wordmark-sm { display: inline-flex; align-items: center; }
-.logo-flame { width: 0.72em; height: 1.08em; margin-right: 0.7em; flex: none; filter: drop-shadow(0 0 6px rgba(255, 130, 40, 0.45)); }
+.logo-flame { width: 0.86em; height: 1.29em; margin-right: 0.75em; flex: none; overflow: visible; filter: drop-shadow(0 0 5px rgba(255, 130, 40, 0.4)); animation: lf-glow 2.4s ease-in-out infinite alternate; }
+.logo-flame path { transform-box: fill-box; transform-origin: 50% 100%; }
+.lf-o { animation: lf-flick 1.7s ease-in-out infinite alternate; }
+.lf-i { animation: lf-flick 1.1s ease-in-out -0.4s infinite alternate-reverse; }
+@keyframes lf-flick { 0% { transform: scale(1, 1) skewX(0deg); } 30% { transform: scale(0.95, 1.07) skewX(-4deg); } 65% { transform: scale(1.04, 0.95) skewX(3deg); } 100% { transform: scale(0.98, 1.04) skewX(-1.5deg); } }
+@keyframes lf-glow { 0% { filter: drop-shadow(0 0 4px rgba(255, 130, 40, 0.3)); } 100% { filter: drop-shadow(0 0 8px rgba(255, 140, 50, 0.6)); } }
 .top-phone { font-family: var(--display); font-size: 0.86rem; letter-spacing: 0.12em; color: var(--ink); transition: opacity 0.3s; }
 .top-phone:hover { opacity: 0.65; }
 .burger, .menu-close { display: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line2); border-radius: 50%; background: none; position: relative; cursor: pointer; }
@@ -83,8 +88,6 @@ section { position: relative; }
 .hero-img { position: absolute; left: 50%; bottom: clamp(3.6rem, 8vh, 5.2rem); height: 68%; aspect-ratio: 2752 / 1536; translate: -50% 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 18%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 18%); mask-composite: intersect; }
 .hero-img picture { display: block; height: 100%; }
 .hero-img img { object-position: 50% 100%; }
-.hero-stage { position: absolute; inset: 0; }
-.flame { position: absolute; left: 50%; bottom: -9.5%; height: 60%; aspect-ratio: 1.2; translate: -50% 0; pointer-events: none; }
 .hero::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0 0; height: 22%; background: linear-gradient(to top, #000 30%, transparent); pointer-events: none; }
 .smoke { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; overflow: hidden; pointer-events: none; }
 .smoke-back { z-index: 1; }
@@ -374,6 +377,7 @@ section { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .fog { animation: none !important; }
+  .logo-flame, .logo-flame path { animation: none !important; }
 }
 
 /* Вечный огонь: услуги вместо прайса, состав работ вместо цены в конструкторе */
