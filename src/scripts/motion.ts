@@ -34,7 +34,7 @@ function hero() {
     .fromTo('[data-hero-fade]', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.12 }, 1.25);
   // Блик ходит по серебру букв
   gsap.fromTo(title, { backgroundPosition: '0% 0%' }, { backgroundPosition: '0% 100%', duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
-  gsap.to('[data-hero-img] picture', { yPercent: 9, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('[data-hero-stage]', { yPercent: 9, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero-in', { yPercent: -12, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } });
 }
 
