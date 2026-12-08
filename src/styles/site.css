@@ -271,7 +271,7 @@ section { position: relative; }
 .foot-cols h3 { margin-bottom: 0.5rem; font-family: var(--display); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
 .foot-cols a { color: var(--text); transition: color 0.3s; } .foot-cols a:hover { color: var(--ink); }
 .foot-cols span { color: var(--mute); }
-.foot-mark { margin-top: clamp(3rem, 7vw, 6rem); font-family: var(--display); font-weight: 300; text-transform: uppercase; font-size: clamp(2.6rem, 9.4vw, 10.5rem); line-height: 0.9; letter-spacing: 0.055em; padding-left: 0.055em; white-space: nowrap; text-align: center; }
+.foot-mark { margin-top: clamp(3rem, 7vw, 6rem); font-family: var(--display); font-weight: 300; text-transform: uppercase; font-size: clamp(2.6rem, 8.6vw, 7.7rem); line-height: 0.9; letter-spacing: 0.055em; padding-left: 0.055em; white-space: nowrap; text-align: center; }
 .foot-note { text-align: center; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--mute); }
 .foot-note a { text-decoration: underline; }
 
